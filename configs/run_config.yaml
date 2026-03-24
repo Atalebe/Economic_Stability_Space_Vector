@@ -1,0 +1,16 @@
+baseline:
+  start_year: 1995
+  end_year: 2024
+  min_non_null_proxy_fraction: 0.6
+  standardize_within_year: true
+  winsorize_quantiles: [0.01, 0.99]
+  cluster_k: 5
+  crisis_threshold_quantile: 0.2
+
+files:
+  raw_world_bank_dir: data/raw/world_bank
+  raw_manual_dir: data/raw/manual
+  interim_dir: data/interim
+  processed_dir: data/processed
+  output_figures_dir: outputs/figures
+  output_reports_dir: outputs/reports

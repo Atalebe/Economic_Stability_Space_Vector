@@ -1,0 +1,98 @@
+subcomponents:
+  H_fiscal:
+    proxies:
+      - tax_revenue_pct_gdp
+    higher_is_better: true
+  H_external:
+    proxies:
+      - total_reserves_usd
+      - gross_savings_pct_gdp
+    higher_is_better: true
+  H_productive:
+    proxies:
+      - gross_capital_formation_pct_gdp
+      - energy_use_per_capita
+      - real_gdp_per_capita
+    higher_is_better: true
+
+  R_investment:
+    proxies:
+      - gross_capital_formation_pct_gdp
+      - fdi_net_inflows_pct_gdp
+    higher_is_better: true
+  R_innovation:
+    proxies:
+      - rd_expenditure_pct_gdp
+      - government_education_spending_pct_gdp
+    higher_is_better: true
+  R_labor:
+    proxies:
+      - unemployment_pct
+    higher_is_better: false
+
+  S_macro:
+    proxies:
+      - inflation_vol_5y
+      - unemployment_vol_5y
+    higher_is_better: false
+  S_financial:
+    proxies:
+      - central_government_debt_pct_gdp
+      - real_interest_rate
+    higher_is_better: false
+  S_institutional:
+    proxies:
+      - wgi_government_effectiveness
+      - wgi_rule_of_law
+    higher_is_better: true
+
+  M_financial:
+    proxies:
+      - debt_persistence_5y
+      - inflation_persistence_5y
+    higher_is_better: false
+  M_institutional:
+    proxies:
+      - wgi_government_effectiveness_5y_mean
+    higher_is_better: true
+  M_social:
+    proxies:
+      - unemployment_scarring_5y
+    higher_is_better: false
+  M_productive:
+    proxies:
+      - export_dependence_persistence_5y
+    higher_is_better: true
+  M_historical:
+    proxies:
+      - historical_memory_score
+    higher_is_better: true
+
+dimensions:
+  H:
+    subcomponents: [H_fiscal, H_external, H_productive]
+  R:
+    subcomponents: [R_investment, R_innovation, R_labor]
+  S:
+    subcomponents: [S_macro, S_financial, S_institutional]
+  M:
+    subcomponents: [M_financial, M_institutional, M_social, M_productive, M_historical]
+
+commitment_subcomponents:
+  C_debt:
+    proxies:
+      - central_government_debt_pct_gdp
+      - debt_persistence_5y
+    higher_is_better: false
+  C_policy:
+    proxies:
+      - exchange_rate_regime_rigidity
+    higher_is_better: false
+  C_productive:
+    proxies:
+      - export_dependence_persistence_5y
+    higher_is_better: false
+  C_institutional:
+    proxies:
+      - institutional_lock_in_score
+    higher_is_better: false

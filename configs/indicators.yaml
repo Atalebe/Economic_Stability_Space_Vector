@@ -1,0 +1,35 @@
+world_bank_indicators:
+  NY.GDP.MKTP.KD: real_gdp
+  NY.GDP.PCAP.KD: real_gdp_per_capita
+  NE.GDI.TOTL.ZS: gross_capital_formation_pct_gdp
+  NY.GNS.ICTR.ZS: gross_savings_pct_gdp
+  FR.INR.RINR: real_interest_rate
+  FP.CPI.TOTL.ZG: inflation_pct
+  SL.UEM.TOTL.ZS: unemployment_pct
+  NE.EXP.GNFS.ZS: exports_pct_gdp
+  NE.IMP.GNFS.ZS: imports_pct_gdp
+  NE.TRD.GNFS.ZS: trade_pct_gdp
+  BX.KLT.DINV.WD.GD.ZS: fdi_net_inflows_pct_gdp
+  GC.TAX.TOTL.GD.ZS: tax_revenue_pct_gdp
+  GC.DOD.TOTL.GD.ZS: central_government_debt_pct_gdp
+  FI.RES.TOTL.CD: total_reserves_usd
+  EG.USE.PCAP.KG.OE: energy_use_per_capita
+  SE.XPD.TOTL.GD.ZS: government_education_spending_pct_gdp
+  GB.XPD.RSDV.GD.ZS: rd_expenditure_pct_gdp
+
+manual_optional_files:
+  imf_weo:
+    path: data/raw/manual/imf_weo.csv
+    merge_keys: [country_code, year]
+  wgi:
+    path: data/raw/manual/wgi.csv
+    merge_keys: [country_code, year]
+  crisis_events:
+    path: data/raw/manual/crisis_events.csv
+    merge_keys: [country_code, year]
+  eci:
+    path: data/raw/manual/eci_country_year.csv
+    merge_keys: [country_code, year]
+  historical_memory:
+    path: data/raw/manual/historical_memory.csv
+    merge_keys: [country_code]
